@@ -190,6 +190,8 @@ static void save_info(struct device_show *dev, char *dev_name)
         if (new_buf == RT_NULL)
         {
             /* Keep the old buffer so it can be retried or freed by the caller. */
+            LOG_W("save_info: cannot grow to %d bytes, dropping the rest",
+                  dev->size + 4096);
             return;
         }
 
